@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VibeClick — Mac'ini klavyeyle sür</title>
+<meta name="description" content="VibeClick: Mac'te fareyi tamamen klavyeyle kontrol et. Nişangah imleç, akıllı buton yapışması, sürükle-bırak ve kaydırma. Ücretsiz, notarized." />
+<style>
+  :root {
+    --accent: #33f2b3;
+    --bg: #0b0e12;
+    --bg2: #11151c;
+    --card: #161b23;
+    --text: #eef2f6;
+    --muted: #9aa6b2;
+    --border: #232a34;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+    background: radial-gradient(1200px 700px at 50% -10%, #16202b 0%, var(--bg) 55%);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  header { text-align: center; padding: 88px 0 56px; }
+  .logo { width: 132px; height: 132px; margin: 0 auto 28px; display: block; filter: drop-shadow(0 12px 40px rgba(51,242,179,.25)); }
+  .logo .ring { transform-origin: center; animation: pulse 2.4s ease-in-out infinite; }
+  .logo .glow { transform-origin: center; animation: glow 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  @keyframes glow { 0%,100% { opacity: .55; transform: scale(.9); } 50% { opacity: .9; transform: scale(1.15); } }
+
+  h1 { font-size: 56px; font-weight: 800; letter-spacing: -1.5px; }
+  h1 .grad { background: linear-gradient(120deg, var(--accent), #6df); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tagline { font-size: 21px; color: var(--muted); margin: 16px auto 36px; max-width: 560px; }
+
+  .cta { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: #052017;
+    font-weight: 700; font-size: 17px; padding: 15px 30px; border-radius: 14px; text-decoration: none;
+    transition: transform .15s ease, box-shadow .15s ease; box-shadow: 0 10px 30px rgba(51,242,179,.3); }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(51,242,179,.45); }
+  .meta { margin-top: 16px; color: var(--muted); font-size: 14px; }
+  .meta b { color: var(--text); }
+
+  /* Sections */
+  section { padding: 56px 0; }
+  h2 { font-size: 30px; font-weight: 700; text-align: center; letter-spacing: -.5px; margin-bottom: 8px; }
+  .sub { text-align: center; color: var(--muted); margin-bottom: 40px; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; }
+  .card .ico { font-size: 26px; }
+  .card h3 { font-size: 18px; margin: 10px 0 6px; }
+  .card p { color: var(--muted); font-size: 15px; }
+  kbd { background: #0c1117; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 7px;
+    padding: 2px 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: var(--text); white-space: nowrap; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 8px; }
+  .step { text-align: center; padding: 18px 12px; }
+  .step .n { width: 34px; height: 34px; line-height: 34px; border-radius: 50%; background: rgba(51,242,179,.12);
+    color: var(--accent); font-weight: 700; margin: 0 auto 10px; }
+  .step p { color: var(--muted); font-size: 14px; }
+  .step b { color: var(--text); display: block; font-size: 15px; margin-bottom: 2px; }
+
+  footer { text-align: center; padding: 48px 0 64px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--border); margin-top: 32px; }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 640px) {
+    h1 { font-size: 40px; }
+    .grid, .steps { grid-template-columns: 1fr; }
+    header { padding: 56px 0 40px; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <svg class="logo" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" aria-label="VibeClick logo">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#222a34"/>
+            <stop offset="1" stop-color="#0c0f14"/>
+          </linearGradient>
+          <radialGradient id="g">
+            <stop offset="0" stop-color="#33f2b3" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#33f2b3" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect x="20" y="20" width="216" height="216" rx="50" fill="url(#bg)"/>
+        <circle class="glow" cx="128" cy="128" r="74" fill="url(#g)"/>
+        <circle class="ring" cx="128" cy="128" r="52" fill="none" stroke="#33f2b3" stroke-width="9"/>
+        <circle cx="128" cy="128" r="11" fill="#33f2b3"/>
+      </svg>
+
+      <h1>Mac'ini <span class="grad">klavyeyle</span> sür</h1>
+      <p class="tagline">VibeClick ile fareye uzanmayı bırak. İmleci, tıklamayı, sürüklemeyi ve kaydırmayı tek elinle, klavyeden yönet.</p>
+
+      <a class="cta" href="VibeClick.dmg" download>⬇️ &nbsp;macOS için indir</a>
+      <p class="meta"><b>Ücretsiz</b> · macOS 13+ · Apple onaylı (notarized), güvenle açılır</p>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <h2>30 saniyede başla</h2>
+      <p class="sub">Kurulumdan sonra menü çubuğunda yaşar, hazır bekler.</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><b>İndir & sürükle</b><p>VibeClick'i Applications'a at, aç.</p></div>
+        <div class="step"><div class="n">2</div><b>İzin ver</b><p>Erişilebilirlik iznini tek tıkla aç.</p></div>
+        <div class="step"><div class="n">3</div><b><kbd>⇧</kbd> çift bas</b><p>Sağ Shift'e çift bas — mod açılır.</p></div>
+        <div class="step"><div class="n">4</div><b>Uç 🚀</b><p>Oklarla gez, Shift'le tıkla.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Neler yapabilir?</h2>
+      <p class="sub">Fareyle yaptığın her şey, klavyeden.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="ico">🎯</div>
+          <h3>Nişangah imleç</h3>
+          <p><kbd>⇧</kbd> sağ Shift'e çift bas → imleç bir nişangaha dönüşür. <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> ile gez (basılı tut = hızlan).</p>
+        </div>
+        <div class="card">
+          <div class="ico">🧲</div>
+          <h3>Akıllı yapışma</h3>
+          <p>İmleç butonların, linklerin üstüne gelince çerçeveyle kilitlenir ve tam ortaya oturur — ıskalamazsın.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🖱️</div>
+          <h3>Tıkla, tut, sürükle</h3>
+          <p>Sağ <kbd>⇧</kbd>'e dokun = tık · basılı tut = tut/sürükle. <kbd>⏎</kbd> tıkla+çık, <kbd>.</kbd> sağ tık.</p>
+        </div>
+        <div class="card">
+          <div class="ico">📜</div>
+          <h3>Kaydırma</h3>
+          <p><kbd>⌥</kbd> Option'ı basılı tut + oklar → sayfayı yukarı/aşağı ve yanlara kaydır.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="text-align:center; padding-bottom: 16px;">
+    <div class="wrap">
+      <h2>Hemen dene</h2>
+      <p class="sub">Ücretsiz. Hesap yok, abonelik yok.</p>
+      <a class="cta" href="VibeClick.dmg" download>⬇️ &nbsp;macOS için indir</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      VibeClick · Klavyeyle tam fare kontrolü · macOS 13+<br/>
+      Made with 💚 in Türkiye
+    </div>
+  </footer>
+</body>
+</html>
